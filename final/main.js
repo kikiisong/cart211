@@ -72,7 +72,7 @@ const changesB = {
       { prompt: '', memory: 'Toe new album' }
     ]
    },
-   3:{ text: 'She spent a bit too much time online, so she decides to take a break.' },
+   3:{ text: 'She spent a bit too much time online, so she decides to take a break.', rightImage: 'assets/p1-b-right.png'},
    4: { text: 'She starts to get A LOT of notifications.',
     messages: [
       { image: 'assets/p4-b-bubble1.png', alt: 'cafe' },
