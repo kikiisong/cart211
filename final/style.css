@@ -270,3 +270,24 @@ body.on-title #top { color:#fff; }
 .chat-msg.shown { visibility:inherit; opacity:1; transform:none; }
 
 .chat-stack:focus-visible { outline:3px solid #fff; }
+
+.chat-stack.left { left:auto; right:50%; --drop:calc(var(--step) * 0.5); }
+.chat-stack.left .chat-msg { top:calc(var(--i) * var(--step) + var(--drop)); left:auto; right:0; width:70%;}
+
+
+.floater { position:absolute; z-index:0; box-sizing:border-box; border-radius:50%;
+  border:2px solid rgba(255,105,180,.35); background:rgba(255,105,180,.07);
+  pointer-events:none; animation:floater-in 1.2s ease-out both; }
+@keyframes floater-in { from { opacity:0; transform:scale(.6); } to { opacity:1; transform:none; } }
+.bubble-text, .bubbles { z-index:1; }
+@media (prefers-reduced-motion: reduce) { .floater { animation:none; } }
+
+.solo .duo-images img { max-width:min(90%, 720px); }
+
+.scene.end-scene { background:#000; color:#fff; padding-block:0; }
+.end-scene p { max-width:none; font:700 clamp(2.2rem, 9vw, 5.5rem)/1.1 Georgia, serif; text-wrap:balance; }
+.end-scene .switch { background:transparent; border:2px solid #fff; padding:8px; }
+.end-scene .track { box-sizing:border-box; background:transparent; border:2px solid #fff; }
+.end-scene .knob { top:2px; left:2px; background:#fff; }
+.end-scene .switch[aria-checked="true"] .track { background:transparent; }
+.end-scene button:focus-visible { outline:3px solid #fff; }

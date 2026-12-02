@@ -1,43 +1,121 @@
-// Placeholder pictures. To use your own art, set a scene's image to a file path or URL.
-function art(sky, ground, orb, label) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
-    <rect width="640" height="360" rx="16" fill="${sky}"/><circle cx="480" cy="100" r="48" fill="${orb}"/>
-    <path d="M0 260 Q170 180 340 260 T640 240 V344 Q640 360 624 360 H16 Q0 360 0 344Z" fill="${ground}"/>
-    <text x="24" y="40" font-family="sans-serif" font-size="20" fill="${orb}">${label}</text></svg>`;
-  return 'data:image/svg+xml,' + encodeURIComponent(svg);
-}
-
 const story = {
   A: [
-    { type:'title', leftImage:'assets/title-a-left.png', leftAlt:'text', rightImage:'assets/title-a-right.png', rightAlt:'drawing' },
-    { type:'duo', text:'Girl 1 and girl 2 met. Girl 2 was new to the city.',
-  leftImage:'assets/p1-a-left.png', leftAlt:'girl 1',
-  rightImage:'assets/p1-a-right.png', rightAlt:'girl 2' },
-    { type:'bubbles',
-  text:'Girl 1 introduced girl 2 to everything she liked.',
-  bubbles:[
-    { prompt:'click to reveal the memory', memory:'Her favorite cafe is Rabbit House' },
-    { prompt:'', memory:'Her favorite movie is Scream' },
-    { prompt:'', memory:'Her favorite artist is toe' }
-  ] },
-  { type:'duo', fadeLeft:true,
-  text:'Girl 1 says she needs to focus on school, so they stop hanging out so often.',
-  leftImage:'assets/p1-a-left.png', leftAlt:'girl 1',
-  rightImage:'assets/p1-a-right.png', rightAlt:'girl 2' },
-  { type:'chat',
-  text:'Girl 2 love bombs girl 1 with info and hangout plans that are catered to her taste.',
+    { type: 'title', leftImage: 'assets/title-a-left.png', leftAlt: 'text', rightImage: 'assets/title-a-right.png', rightAlt: 'drawing' },
+    {
+      type: 'duo', text: 'Girl 1 and girl 2 met. Girl 2 was new to the city.',
+      leftImage: 'assets/p1-a-left.png', leftAlt: 'girl 1',
+      rightImage: 'assets/p1-a-right.png', rightAlt: 'girl 2'
+    },
+    {
+      type: 'bubbles',
+      text: 'Girl 1 introduced girl 2 to everything she liked.',
+      bubbles: [
+        { prompt: 'click to reveal the memory', memory: 'Her favorite cafe is Rabbit House' },
+        { prompt: '', memory: 'Her favorite movie is Scream' },
+        { prompt: '', memory: 'Her favorite artist is toe' }
+      ]
+    },
+    {
+      type: 'duo', fadeLeft: true,
+      text: 'Girl 1 says she needs to focus on school, so they stop hanging out so often.',
+      leftImage: 'assets/p1-a-left.png', leftAlt: 'girl 1',
+      rightImage: 'assets/p1-a-right.png', rightAlt: 'girl 2'
+    },
+    {
+      type: 'chat',
+      text: 'Girl 2 love bombs girl 1 with info and hangout plans that are catered to her taste.',
+      messages: [
+        { image: 'assets/p4-a-bubble1.png', alt: 'cafe' },
+        { image: 'assets/p4-a-bubble2.png', alt: 'movie' },
+        { image: 'assets/p4-a-bubble3.png', alt: 'concert' }
+      ]
+    },
+    { type:'chat',
+  text:'Girl 1 is surprised how well girl 2 knows her.',
   messages:[
     { image:'assets/p4-a-bubble1.png', alt:'cafe' },
     { image:'assets/p4-a-bubble2.png', alt:'movie' },
     { image:'assets/p4-a-bubble3.png', alt:'concert' }
+  ],
+  replies:[
+    { image:'assets/p5-a-bubble1.png', alt:'cafe reply' },
+    { image:'assets/p5-a-bubble2.png', alt:'movie reply' },
+    { image:'assets/p5-a-bubble3.png', alt:'concert reply' }
   ] },
-    { type:'end',   image:art('#e7a6a1','#5b4a63','#ffe9b0','A · Last scene'), text:'That is how I remember it. Is there another side to this?' }
+  { type:'bubbles', floaters:20,
+  text:'They spend so much time together.<br>Girl 2 feels so happy.',
+  bubbles:[
+    { prompt:'click to reveal the memory', memory:'Went to the new cafe' },
+    { prompt:'', memory:'Went to the movie' },
+    { prompt:'', memory:'Food & concert' }
+  ] },
+  {
+      type: 'duo', fadeLeft: true,
+      text: 'One day, girl 1, again, says she needs to focus on other things, and cuts contact',
+      leftImage: 'assets/p1-a-left.png', leftAlt: 'girl 1',
+      rightImage: 'assets/p1-a-right.png', rightAlt: 'girl 2'
+    },
+    { type:'solo', text:'This time, girl 2 knows how to get her back...', image:'assets/p1-a-right.png', alt:'Girl 2' },
+    { type:'end', text:'To be continued' }
   ],
   B: [
-    { type:'title', leftImage:'assets/a-left.png', leftAlt:'text', rightImage:'assets/a-right.png', rightAlt:'drawing' },
-    { type:'scene', image:art('#2d3566','#1f4a44','#e8ecff','B · Scene 1'), text:'The morning was clear when I was followed. The path ahead looked too easy.' },
-    { type:'scene', image:art('#3a2c5c','#2c2a38','#f2c14e','B · Scene 2'), text:'By nightfall I reached the hills. Everything seemed out of place.' },
-    { type:'end',   image:art('#14162e','#3b2438','#f27e6b','B · Last scene'), text:'That is what really happened. Or would you rather believe the first one?' }
+    { type: 'title', leftImage: 'assets/title-a-left.png', leftAlt: 'text', rightImage: 'assets/title-a-right.png', rightAlt: 'drawing' },
+    {
+      type: 'duo', text: 'Girl 1 and girl 2 met. Girl 2 was new to the city.',
+      leftImage: 'assets/p1-a-left.png', leftAlt: 'girl 1',
+      rightImage: 'assets/p1-a-right.png', rightAlt: 'girl 2'
+    },
+    {
+      type: 'bubbles',
+      text: 'Girl 1 introduced girl 2 to everything she liked.',
+      bubbles: [
+        { prompt: 'click to reveal the memory', memory: 'Her favorite cafe is Rabbit House' },
+        { prompt: '', memory: 'Her favorite movie is Scream' },
+        { prompt: '', memory: 'Her favorite artist is toe' }
+      ]
+    },
+    {
+      type: 'duo', fadeLeft: true,
+      text: 'Girl 1 says she needs to focus on school, so they stop hanging out so often.',
+      leftImage: 'assets/p1-a-left.png', leftAlt: 'girl 1',
+      rightImage: 'assets/p1-a-right.png', rightAlt: 'girl 2'
+    },
+    {
+      type: 'chat',
+      text: 'Girl 2 love bombs girl 1 with info and hangout plans that are catered to her taste.',
+      messages: [
+        { image: 'assets/p4-a-bubble1.png', alt: 'cafe' },
+        { image: 'assets/p4-a-bubble2.png', alt: 'movie' },
+        { image: 'assets/p4-a-bubble3.png', alt: 'concert' }
+      ]
+    },
+    { type:'chat',
+  text:'Girl 1 is surprised how well girl 2 knows her.',
+  messages:[
+    { image:'assets/p4-a-bubble1.png', alt:'cafe' },
+    { image:'assets/p4-a-bubble2.png', alt:'movie' },
+    { image:'assets/p4-a-bubble3.png', alt:'concert' }
+  ],
+  replies:[
+    { image:'assets/p5-a-bubble1.png', alt:'cafe reply' },
+    { image:'assets/p5-a-bubble2.png', alt:'movie reply' },
+    { image:'assets/p5-a-bubble3.png', alt:'concert reply' }
+  ] },
+  { type:'bubbles', floaters:20,
+  text:'They spend so much time together.<br>Girl 2 feels so happy.',
+  bubbles:[
+    { prompt:'click to reveal the memory', memory:'Went to the new cafe' },
+    { prompt:'', memory:'Went to the movie' },
+    { prompt:'', memory:'Food & concert' }
+  ] },
+  {
+      type: 'duo', fadeLeft: true,
+      text: 'One day, girl 1, again, says she needs to focus on other things, and cuts contact',
+      leftImage: 'assets/p1-a-left.png', leftAlt: 'girl 1',
+      rightImage: 'assets/p1-a-right.png', rightAlt: 'girl 2'
+    },
+    { type:'solo', text:'This time, girl 2 knows how to get her back...', image:'assets/p1-a-right.png', alt:'Girl 2' },
+    { type:'end', text:'To be continued' }
   ]
 };
 
@@ -51,7 +129,7 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function render() {
   document.body.dataset.version = version;
-  stage.innerHTML = story[version].map(s =>  {
+  stage.innerHTML = story[version].map(s => {
     if (s.type === 'title') {
       return `<section class="scene title-scene">
         <div class="title-left">
@@ -70,37 +148,50 @@ function render() {
       </section>`;
     }
     else if (s.type === 'bubbles') {
-      return `<section class="scene bubble-scene">
+       return `<section class="scene bubble-scene" data-floaters="${s.floaters || 0}">
         <div class="bubble-text"><p class="item">${s.text}</p></div>
         <div class="bubbles item">
           ${s.bubbles.map((b, i) => `<button type="button" class="bubble" data-memory="${b.memory}" aria-live="polite" aria-label="${b.prompt || 'Reveal memory ' + (i + 1)}">${b.prompt}</button>`).join('')}
         </div>
       </section>`;
     }
-    if (s.type === 'chat') {
+   else if (s.type === 'chat') {
       return `<section class="scene chat-scene">
         <div class="chat-text"><p class="item">${s.text}</p></div>
         <button type="button" class="chat-stack">
-          ${s.messages.map((m, i) => `<img class="chat-msg ${i === 0 ? 'shown' : ''}" style="--i:${i}" src="${m.image}" alt="${m.alt}">`).join('')}
+          ${s.messages.map((m, i) => `<img class="chat-msg ${i === 0 || s.replies ? 'shown' : ''}" style="--i:${i}" src="${m.image}" alt="${m.alt}">`).join('')}
         </button>
+        ${s.replies ? `<button type="button" class="chat-stack left">
+          ${s.replies.map((m, i) => `<img class="chat-msg ${i === 0 ? 'shown' : ''}" style="--i:${i}" src="${m.image}" alt="${m.alt}">`).join('')}
+        </button>` : ''}
       </section>`;
     }
-    return `<section class="scene">
-      ${s.image ? `<img class="art item" src="${s.image}" alt="${s.alt || 'Placeholder scenery'}">` : ''}
-      ${s.text ? `<p class="item">${s.text}</p>` : ''}
-      ${s.type === 'end' ? `<button class="switch item" role="switch" aria-checked="${version === 'B'}" aria-label="Show version B">
-        <span>A</span><span class="track"><span class="knob"></span></span><span>B</span></button>` : ''}
-    </section>`;
+    else if (s.type === 'solo') {
+      return `<section class="scene duo-scene solo">
+        ${s.text ? `<div class="duo-text"><p class="item">${s.text}</p></div>` : ''}
+        <div class="duo-images">
+          <img src="${s.image}" alt="${s.alt}">
+        </div>
+      </section>`;
+    }
+    else if (s.type === 'end') {
+      return `<section class="scene end-scene">
+        <p class="item">${s.text}</p>
+        <button class="switch item" role="switch" aria-checked="${version === 'B'}" aria-label="${version === 'A' ? 'Show version B' : 'Show version A'}">
+          <span class="track"><span class="knob"></span></span></button>
+      </section>`;
+    }
+    return null;
   }).join('');
   scenes = [...stage.children];
-  gsap.set(scenes, { autoAlpha:0 });
-  gsap.set(scenes[index], { autoAlpha:1 });
+  gsap.set(scenes, { autoAlpha: 0 });
+  gsap.set(scenes[index], { autoAlpha: 1 });
   const toggle = stage.querySelector('.switch');
   toggle.addEventListener('click', () => switchVersion(toggle));
 }
 
 function updateUI() {
-     document.body.classList.toggle('on-title', index === 0);
+  document.body.classList.toggle('on-title', index === 0);
   $('where').textContent = `Version ${version} · Page ${index + 1}/${story[version].length}`;
   $('state').textContent = busy ? 'locked' : 'ready';
   $('prev').disabled = index === 0;
@@ -109,8 +200,49 @@ function updateUI() {
 
 function animateIn(scene) {
   return gsap.fromTo(scene.querySelectorAll('.item'),
-    { y: reduced ? 0 : 24, opacity:0 },
-    { y:0, opacity:1, duration: reduced ? .2 : .5, stagger: reduced ? 0 : .12, delay: reduced ? 0 : .35 });
+    { y: reduced ? 0 : 24, opacity: 0 },
+    { y: 0, opacity: 1, duration: reduced ? .2 : .5, stagger: reduced ? 0 : .12, delay: reduced ? 0 : .35 });
+}
+
+// Drifting background bubbles: appear one by one at random spots, never over the text
+const FLOAT_START = 2000;   // ms to wait after the page snaps
+const FLOAT_EVERY = 1500;   // ms between new bubbles
+let floatTimer = null;
+
+function stopFloaters() {
+  clearTimeout(floatTimer);
+  floatTimer = null;
+}
+
+function startFloaters(scene) {
+  const max = Number(scene.dataset.floaters);
+  if (!max) return;
+  scene.querySelectorAll('.floater').forEach(f => f.remove());   // fresh start each visit
+  let count = 0;
+  const addOne = () => {
+    if (count >= max) return;
+    const box = scene.getBoundingClientRect();
+    const text = scene.querySelector('.bubble-text p').getBoundingClientRect();
+    const size = 40 + Math.random() * 80;
+    const pad = 16;
+    let x, y, tries = 0, clear;
+    do {
+      x = Math.random() * (box.width - size);
+      y = Math.random() * (box.height - size);
+      const l = box.left + x, t = box.top + y;
+      clear = l + size < text.left - pad || l > text.right + pad ||
+              t + size < text.top - pad  || t > text.bottom + pad;
+    } while (!clear && ++tries < 50);
+    if (clear) {
+      const f = document.createElement('div');
+      f.className = 'floater';
+      f.style.cssText = `left:${x}px; top:${y}px; width:${size}px; height:${size}px`;
+      scene.appendChild(f);
+      count++;
+    }
+    floatTimer = setTimeout(addOne, FLOAT_EVERY);
+  };
+  floatTimer = setTimeout(addOne, FLOAT_START);
 }
 
 function goTo(target) {
@@ -119,23 +251,28 @@ function goTo(target) {
   const dir = target > index ? 1 : -1;
   const from = scenes[index], to = scenes[target];
   index = target;
+  stopFloaters();
   const fading = to.querySelector('.fade-away');
+  busy = false; updateUI();
+    startFloaters(to);
   if (fading) {                       // show it again on every visit
     gsap.killTweensOf(fading);
-    gsap.set(fading, { opacity:1 });
+    gsap.set(fading, { opacity: 1 });
   }
   updateUI();
-  const tl = gsap.timeline({ onComplete: () => {
-    gsap.set(from, { autoAlpha:0 });
-    busy = false; updateUI();
-     if (fading) gsap.to(fading, { opacity:0, delay:0.5, duration:3, ease:'power1.inOut' });
-  }});
-  gsap.set(to, { autoAlpha: reduced ? 0 : 1, yPercent: reduced ? 0 : 100 * dir, zIndex:2 });
-  gsap.set(from, { zIndex:1 });
-  if (reduced) tl.to(to, { autoAlpha:1, duration:.2 }, 0);
+  const tl = gsap.timeline({
+    onComplete: () => {
+      gsap.set(from, { autoAlpha: 0 });
+      busy = false; updateUI();
+      if (fading) gsap.to(fading, { opacity: 0, delay: 0.5, duration: 3, ease: 'power1.inOut' });
+    }
+  });
+  gsap.set(to, { autoAlpha: reduced ? 0 : 1, yPercent: reduced ? 0 : 100 * dir, zIndex: 2 });
+  gsap.set(from, { zIndex: 1 });
+  if (reduced) tl.to(to, { autoAlpha: 1, duration: .2 }, 0);
   else {
-    tl.to(to, { yPercent:0, duration:DURATION, ease:'power3.inOut' }, 0)
-      .to(from, { yPercent:-30 * dir, duration:DURATION, ease:'power3.inOut' }, 0);
+    tl.to(to, { yPercent: 0, duration: DURATION, ease: 'power3.inOut' }, 0)
+      .to(from, { yPercent: -30 * dir, duration: DURATION, ease: 'power3.inOut' }, 0);
   }
   tl.add(animateIn(to), 0);
 }
@@ -143,16 +280,19 @@ function goTo(target) {
 function switchVersion(toggle) {
   if (busy) return;
   busy = true; updateUI();
+  stopFloaters();
   toggle.setAttribute('aria-checked', String(version === 'A'));
   gsap.timeline()
-    .to('#wipe', { autoAlpha:1, duration:.45, delay:.35 })
+    .to('#wipe', { autoAlpha: 1, duration: .45, delay: .35 })
     .call(() => {            // swap content while the screen is covered
       version = version === 'A' ? 'B' : 'A';
       index = 0;
       render(); updateUI();
     })
-    .to('#wipe', { autoAlpha:0, duration:.6, delay:.15,
-      onComplete: () => { busy = false; updateUI(); } })
+    .to('#wipe', {
+      autoAlpha: 0, duration: .6, delay: .15,
+      onComplete: () => { busy = false; updateUI(); }
+    })
     .call(() => animateIn(scenes[0]), null, '<');
 }
 
@@ -165,7 +305,7 @@ window.addEventListener('wheel', () => {
   const now = performance.now();
   if (now - lastWheel > QUIET_MS) wheelArmed = true;  // fresh scroll after a pause
   lastWheel = now;
-}, { capture:true, passive:true });
+}, { capture: true, passive: true });
 
 function gesture(self, move) {
   const isWheel = self.event.type === 'wheel';
@@ -185,7 +325,7 @@ Observer.create({
   preventDefault: true,
   lockAxis: true,
   onPress: () => { touchArmed = true; },
-  onUp:   self => gesture(self, next),   // swipe up / scroll down
+  onUp: self => gesture(self, next),   // swipe up / scroll down
   onDown: self => gesture(self, prev)
 });
 
@@ -195,8 +335,8 @@ $('prev').addEventListener('click', prev);
 window.addEventListener('keydown', e => {
   if (e.repeat) return;
   if (e.key === ' ' && e.target.closest('button')) return;  // let Space press the button
-  if (['ArrowDown','PageDown',' '].includes(e.key)) { e.preventDefault(); next(); }
-  if (['ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
+  if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(); }
+  if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
 });
 
 stage.addEventListener('click', e => {
