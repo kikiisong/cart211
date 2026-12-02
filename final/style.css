@@ -1,45 +1,13 @@
-body {
-    margin: 0;
-    font-size: 14px;
-}
-
-[hidden] {
-    display: none !important;
-}
-
-/* Layout: one full-screen stage; scenes stacked, one visible at a time.
-   Single look on purpose: story version A / B is the theme. */
-:root {
-    color-scheme: light;
-    --bg: #e9f0ee;
-    --fg: #14282b;
-    --muted: #4c6468;
-    --accent: #0d6e6a;
-    --panel: #ffffff;
-    --on-accent: #ffffff;
-}
-
-:root:has(body[data-version="B"]) {
-    color-scheme: dark;
-}
-
-body[data-version="B"] {
-    --bg: #171a33;
-    --fg: #eef0ff;
-    --muted: #aab0d6;
-    --accent: #f2c14e;
-    --panel: #242849;
-    --on-accent: #171a33;
-}
-
+/* Base: everything is white on black */
 html,
 body {
     height: 100%;
 }
 
 body {
-    background: var(--bg);
-    color: var(--fg);
+    margin: 0;
+    background: #000;
+    color: #fff;
     font-family: system-ui, sans-serif;
     overflow: hidden;
     overscroll-behavior: none;
@@ -55,23 +23,8 @@ body {
 .scene {
     position: absolute;
     inset: 0;
-    box-sizing: border-box;
-    background: var(--bg);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(12px, 3vh, 28px);
-    padding-block: 56px 76px;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    background: #000;
     text-align: center;
-}
-
-h1 {
-    font: 700 clamp(2.2rem, 8vw, 4.5rem)/1.1 Georgia, serif;
-    margin: 0;
-    text-wrap: balance;
 }
 
 p {
@@ -81,213 +34,232 @@ p {
     line-height: 1.6;
 }
 
-.hint {
-    color: var(--muted);
-    font-size: .95rem;
+button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
 }
 
-.art {
-    width: min(100%, 640px);
-    max-height: 45%;
-    min-height: 0;
-    aspect-ratio: 16/9;
-    object-fit: contain;
+/* Cover used while switching versions (colour only, GSAP fades it) */
+#wipe {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 20;
+    visibility: hidden;
+    opacity: 0;
 }
 
-.scene:has(.switch) {
-    padding-bottom: 150px;
+/* Title page: left image centred in the left half, right image full height on the right edge */
+.title-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.title-left img {
+    max-width: 80%;
+    max-height: 70%;
+}
+
+.title-right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: auto;
+}
+
+/* Text in the middle, images along the bottom (two images, or one on the "solo" page) */
+.duo-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+}
+
+.duo-images {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: clamp(16px, 4vw, 48px);
+}
+
+.duo-images img {
+    display: block;
+    min-width: 0;
+    max-width: calc(50% - 40px);
+    max-height: 100%;
+}
+
+.solo .duo-images img {
+    max-width: min(90%, 720px);
+}
+
+/* Memory circles (lower half) and the faint background circles */
+.bubble-text {
+    position: absolute;
+    top: 30%;
+    left: 0;
+    width: 100%;
+    height: 30%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.bubbles {
+    position: absolute;
+    top: 60%;
+    bottom: 70px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 4vw, 48px);
+    z-index: 1;
+}
+
+.bubble {
+    box-sizing: border-box;
+    flex: none;
+    width: min(28vw, 28vh, 180px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 3px solid #ff69b4;
+    background: transparent;
+    color: #fff;
+    padding: clamp(8px, 1.5vw, 18px);
+    font: inherit;
+    font-size: clamp(11px, 1.8vmin, 16px);
+    line-height: 1.35;
+    cursor: pointer;
+}
+
+.floater {
+    position: absolute;
+    z-index: 0;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 105, 180, .35);
+    background: rgba(255, 105, 180, .07);
+    pointer-events: none;
+}
+
+/* Chat: message images stack on top of each other; replies sit on the left, a little lower */
+.chat-scene,
+.chat-stack {
+    cursor: pointer;
+}
+
+.chat-text {
+    position: absolute;
+    top: 25%;
+    left: 0;
+    width: 100%;
+    height: 25%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chat-stack {
+    --w: min(46vw, 70vh, 420px);
+    --step: calc(var(--w) * 0.3);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--w);
+    height: calc(var(--w) * 0.6);
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.chat-msg {
+    position: absolute;
+    left: 0;
+    top: calc(var(--i) * var(--step));
+    width: 100%;
+    height: auto;
+    visibility: hidden;
+}
+
+.chat-msg.shown {
+    visibility: inherit;
+}
+
+.chat-stack.left {
+    left: auto;
+    right: 50%;
+    --drop: calc(var(--step) * 0.5);
+}
+
+.chat-stack.left .chat-msg {
+    top: calc(var(--i) * var(--step) + var(--drop));
+    left: auto;
+    right: 0;
+    width: 70%;
+}
+
+/* Last page: big text, outlined toggle */
+.end-scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.end-scene p {
+    max-width: none;
+    font: 700 clamp(2.2rem, 9vw, 5.5rem)/1.1 Georgia, serif;
+    text-wrap: balance;
 }
 
 .switch {
     position: absolute;
     bottom: 80px;
     display: flex;
-    align-items: center;
-    gap: 12px;
-    background: var(--panel);
-    color: var(--fg);
-    border: 0;
+    padding: 8px;
+    border: 2px solid #fff;
     border-radius: 99px;
-    padding: 10px 18px;
-    font: inherit;
+    background: transparent;
     cursor: pointer;
 }
 
 .track {
+    position: relative;
+    box-sizing: border-box;
     width: 60px;
     height: 32px;
+    border: 2px solid #fff;
     border-radius: 99px;
-    background: var(--muted);
-    position: relative;
 }
 
 .knob {
     position: absolute;
-    top: 4px;
-    left: 4px;
+    top: 2px;
+    left: 2px;
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: var(--panel);
+    background: #fff;
     transition: transform .35s;
-}
-
-.switch[aria-checked="true"] .track {
-    background: var(--accent);
 }
 
 .switch[aria-checked="true"] .knob {
     transform: translateX(28px);
 }
-
-button:focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
-}
-
-.bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-    font: 13px ui-monospace, monospace;
-}
-
-#top {
-    top: env(safe-area-inset-top, 0px);
-    padding-block: 14px;
-    pointer-events: none;
-}
-
-#bottom {
-    bottom: env(safe-area-inset-bottom, 0px);
-    padding-block: 14px;
-}
-
-.nav {
-    font: inherit;
-    background: var(--panel);
-    color: var(--fg);
-    border: 0;
-    border-radius: 8px;
-    padding: 10px 16px;
-    cursor: pointer;
-}
-
-.nav:disabled {
-    opacity: .35;
-    cursor: default;
-}
-
-#wipe {
-    position: fixed;
-    inset: 0;
-    background: var(--accent);
-    z-index: 20;
-    visibility: hidden;
-    opacity: 0;
-}
-
-.art.title-art {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-height: none;
-  aspect-ratio: auto;
-  object-fit: cover;
-}
-
-/* Title page */
-.scene.title-scene { display:block; padding:0; background:#000; }
-
-/* Left image: centred in the left half */
-.title-left { position:absolute; top:0; left:0; width:50%; height:100%;
-  display:flex; align-items:center; justify-content:center; }
-.title-left img { max-width:80%; max-height:70%; }
-
-/* Right image: full height, touching the right edge */
-.title-right { position:absolute; top:0; right:0; height:100%; width:auto; }
-
-body.on-title #top { color:#fff; }
-
-/* First scene: centred text, two images along the bottom */
-.scene.duo-scene { display:block; padding:0; background:#000; color:#fff; }
-
-.duo-text { position:absolute; inset:0; display:flex;
-  align-items:center; justify-content:center; padding:0 16px; }
-
-.duo-images { position:absolute; bottom:0; left:0; width:100%; height:40%;
-  display:flex; justify-content:center; align-items:flex-end;
-  gap:clamp(16px, 4vw, 48px); }
-
-.duo-images img { display:block; min-width:0;
-  max-width:calc(50% - 40px); max-height:100%; }
-
-/* Second scene: memory circles */
-.scene.bubble-scene { display:block; padding:0; background:#000; color:#fff; }
-
-.bubble-text { position:absolute; top:30%; left:0; width:100%; height:30%;
-  display:flex; align-items:center; justify-content:center; }
-.bubble-text p { padding:0 16px; }
-
-.bubbles { position:absolute; top:60%; bottom:70px; left:0; width:100%;
-  display:flex; align-items:center; justify-content:center;
-  gap:clamp(10px, 4vw, 48px); }
-
-.bubble { box-sizing:border-box; flex:none;
-  width:min(28vw, 28vh, 180px); aspect-ratio:1; border-radius:50%;
-  border:3px solid #ff69b4; background:transparent; color:#fff;
-  padding:clamp(8px, 1.5vw, 18px); font-family:inherit;
-  font-size:clamp(11px, 1.8vmin, 16px); line-height:1.35;
-  text-align:center; cursor:pointer; }
-.bubble:hover { background:rgba(255, 105, 180, .12); }
-.bubble:focus-visible { outline:3px solid #fff; }
-
-/* Chat scene: message images that stack on top of each other */
-.scene.chat-scene { display:block; padding:0; background:#000; color:#fff; cursor:pointer; }
-
-.chat-text { position:absolute; top:25%; left:0; width:100%; height:25%;
-  display:flex; align-items:center; justify-content:center; }
-.chat-text p { padding:0 16px; }
-
-.chat-stack { --w:min(46vw, 70vh, 420px); --step:calc(var(--w) * 0.3);
-  position:absolute; top:50%; left:50%;
-  width:var(--w); height:calc(var(--w) * 0.6);
-  padding:0; border:0; background:transparent; cursor:pointer; }
-
-.chat-msg { position:absolute; left:0; top:calc(var(--i) * var(--step));
-  width:100%; height:auto; visibility:hidden; opacity:0;
-  transform:translateY(12px) scale(.96);
-  transition:opacity .3s, transform .3s; }
-
-.chat-msg.shown { visibility:inherit; opacity:1; transform:none; }
-
-.chat-stack:focus-visible { outline:3px solid #fff; }
-
-.chat-stack.left { left:auto; right:50%; --drop:calc(var(--step) * 0.5); }
-.chat-stack.left .chat-msg { top:calc(var(--i) * var(--step) + var(--drop)); left:auto; right:0; width:70%;}
-
-
-.floater { position:absolute; z-index:0; box-sizing:border-box; border-radius:50%;
-  border:2px solid rgba(255,105,180,.35); background:rgba(255,105,180,.07);
-  pointer-events:none; animation:floater-in 1.2s ease-out both; }
-@keyframes floater-in { from { opacity:0; transform:scale(.6); } to { opacity:1; transform:none; } }
-.bubble-text, .bubbles { z-index:1; }
-@media (prefers-reduced-motion: reduce) { .floater { animation:none; } }
-
-.solo .duo-images img { max-width:min(90%, 720px); }
-
-.scene.end-scene { background:#000; color:#fff; padding-block:0; }
-.end-scene p { max-width:none; font:700 clamp(2.2rem, 9vw, 5.5rem)/1.1 Georgia, serif; text-wrap:balance; }
-.end-scene .switch { background:transparent; border:2px solid #fff; padding:8px; }
-.end-scene .track { box-sizing:border-box; background:transparent; border:2px solid #fff; }
-.end-scene .knob { top:2px; left:2px; background:#fff; }
-.end-scene .switch[aria-checked="true"] .track { background:transparent; }
-.end-scene button:focus-visible { outline:3px solid #fff; }
